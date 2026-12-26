@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Alba — Esthétique &amp; laser, Marrakech (démo ClinickFlow)</title>
+<meta name="description" content="Démo: maison d'esthétique médicale et laser fictive à Marrakech. Laser, taches, texture, éclat. Page de démonstration ClinickFlow.">
+<meta name="theme-color" content="#1C1A18">
+<link rel="icon" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F6EEE6; --paper:#FBF6F0; --ink:#1C1A18; --muted:#7A6E64;
+  --clay:#B4735A; --clay-2:#9A5D46; --line:rgba(28,26,24,.14); --sand:#EADFD3;
+  --sans:'Jost',system-ui,sans-serif; --serif:'Cormorant Garamond',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased;padding-bottom:70px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,calc(100% - 40px));margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.005em;margin:0;line-height:1.02}
+h1{font-size:clamp(2.9rem,10vw,5.4rem)}
+h2{font-size:clamp(2rem,5.6vw,3.2rem);line-height:1.05}
+h3{font-size:1.45rem}
+p{margin:0}
+.eyebrow{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--clay);font-weight:400}
+.lead{font-size:clamp(1rem,2.6vw,1.1rem);color:var(--muted);font-weight:300}
+
+.demo-bar{position:sticky;top:0;z-index:60;background:#013737;color:#FCF8F0;font-size:.72rem;letter-spacing:.02em;padding:8px 14px;display:flex;gap:8px;align-items:center;justify-content:center;text-align:center}
+.demo-bar b{font-weight:600;color:#33E39B;letter-spacing:.14em;text-transform:uppercase;font-size:.66rem}
+.demo-bar span{opacity:.85}
+
+header.site{position:sticky;top:32px;z-index:50;background:rgba(246,238,230,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+.brand{font-family:var(--serif);font-size:1.5rem;letter-spacing:.34em;text-transform:uppercase}
+.brand small{display:block;font-family:var(--sans);font-size:.52rem;letter-spacing:.4em;color:var(--clay);margin-top:4px}
+.nav-links{display:none;gap:28px;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:0;font-family:var(--sans);font-weight:400;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--ink);background:var(--ink);color:var(--ivory);cursor:pointer;transition:background .25s ease,color .25s ease}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn-out{background:transparent;color:var(--ink)}
+.btn-out:hover{background:var(--ink);color:var(--ivory)}
+.btn-wa{background:#1FA855;border-color:#1FA855;color:#fff}
+.btn-wa:hover{background:#178a45;border-color:#178a45;color:#fff}
+.btn-sm{padding:11px 18px;font-size:.7rem}
+
+/* hero */
+.hero{padding-top:0}
+.hero-fig{position:relative;height:clamp(440px,72vh,660px);overflow:hidden;background:var(--sand)}
+.hero-fig img{width:100%;height:100%;object-fit:cover}
+.hero-fig:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,12,.15) 0%,rgba(20,16,12,0) 34%,rgba(20,16,12,.62) 100%)}
+.hero-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;color:#FBF6F0;padding:0 0 clamp(26px,5vw,44px)}
+.hero-txt .eyebrow{color:#EFD9C8}
+.hero-txt h1{margin-top:12px;max-width:15ch}
+.hero-txt p{margin-top:14px;max-width:42ch;font-size:.98rem;color:rgba(251,246,240,.86)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-cta .btn{border-color:#FBF6F0;background:#FBF6F0;color:var(--ink)}
+.hero-cta .btn-out{background:transparent;color:#FBF6F0;border-color:rgba(251,246,240,.6)}
+.hero-cta .btn-out:hover{background:#FBF6F0;color:var(--ink)}
+
+/* intro strip */
+.strip{border-bottom:1px solid var(--line);padding:20px 0}
+.strip-in{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;font-size:.78rem;letter-spacing:.04em;color:var(--muted)}
+.strip-in b{display:block;font-weight:500;color:var(--ink);letter-spacing:.14em;text-transform:uppercase;font-size:.66rem}
+
+section{padding:clamp(48px,8vw,92px) 0}
+.sec-head{max-width:640px}
+.sec-head h2{margin-top:14px}
+.sec-head p{margin-top:16px;color:var(--muted)}
+
+/* services rows */
+.svc-list{margin-top:36px;border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.svc-row .i{font-size:.7rem;letter-spacing:.2em;color:var(--clay);padding-top:.5em}
+.svc-row h3{font-size:clamp(1.4rem,4vw,1.9rem)}
+.svc-row p{grid-column:2;color:var(--muted);font-size:.94rem;margin-top:4px}
+.svc-row .d{grid-column:2;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--clay);margin-top:10px}
+
+/* before after */
+.ba{position:relative;margin-top:36px;border-radius:2px;overflow:hidden;background:var(--sand)}
+.ba-frame{position:relative;aspect-ratio:4/5;overflow:hidden;touch-action:pan-y}
+.ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.ba-frame .after{clip-path:inset(0 0 0 50%)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.9);pointer-events:none}
+.ba-handle:after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.16);backdrop-filter:blur(4px)}
+.ba-cap{display:flex;justify-content:space-between;padding:14px 2px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ba-note{margin-top:10px;font-size:.76rem;color:var(--muted)}
+
+/* quote */
+.quote{background:var(--paper);padding:clamp(34px,6vw,64px);border:1px solid var(--line)}
+.quote blockquote{margin:0;font-family:var(--serif);font-size:clamp(1.5rem,4.6vw,2.3rem);line-height:1.28;font-weight:300}
+.quote .who{margin-top:22px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--clay)}
+.reviews{display:grid;gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.review{padding:26px 0;border-bottom:1px solid var(--line)}
+.review p{font-family:var(--serif);font-size:1.2rem;line-height:1.45}
+.review .who{margin-top:10px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* booking */
+.booking{background:var(--paper);border:1px solid var(--line);padding:clamp(26px,5vw,54px)}
+.booking-grid{display:grid;gap:34px}
+.booking h2{margin-top:12px}
+.booking .intro{color:var(--muted);margin-top:14px}
+form{display:grid;gap:14px;margin-top:26px}
+.field{display:grid;gap:7px}
+label{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+input,select,textarea{font-family:var(--sans);font-weight:300;font-size:1rem;padding:13px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--clay);outline-offset:1px}
+textarea{min-height:92px;resize:vertical}
+.row2{display:grid;gap:14px}
+.sent{display:none;margin-top:16px;padding:18px;background:#F1E6DA;border:1px solid var(--line);font-size:.9rem}
+.sent.on{display:block}
+.sent a{color:var(--clay-2);text-decoration:underline}
+.wa-line{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);font-size:.86rem;color:var(--muted)}
+.wa-line .btn{margin-top:12px}
+.wa-note{font-size:.72rem;color:var(--muted);margin-top:10px}
+
+/* map */
+.map-grid{display:grid;gap:24px}
+.map-frame{border:1px solid var(--line);aspect-ratio:4/3;background:var(--sand)}
+.map-frame iframe{width:100%;height:100%;border:0}
+.hours{list-style:none;padding:0;margin:18px 0 0;font-size:.92rem;border-top:1px solid var(--line)}
+.hours li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.hours li b{font-weight:400;color:var(--ink)}
+
+/* faq */
+.faq{margin-top:30px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:16px;font-family:var(--serif);font-size:1.24rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--clay);font-family:var(--sans);font-size:1rem}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 22px;color:var(--muted);font-size:.94rem;max-width:64ch}
+
+footer{background:var(--ink);color:rgba(251,246,240,.66);padding:46px 0 96px;font-size:.84rem}
+footer .brand{color:var(--paper)}
+footer a:hover{color:var(--paper)}
+.foot-grid{display:grid;gap:22px}
+.foot-note{margin-top:24px;padding-top:18px;border-top:1px solid rgba(251,246,240,.16);font-size:.74rem;line-height:1.6;color:rgba(251,246,240,.5)}
+.foot-note a{color:#33E39B}
+
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(246,238,230,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.actionbar .btn{flex:1}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(min-width:700px){
+  body{padding-bottom:0}
+  .actionbar{display:none}
+  .nav-links{display:flex}
+  .strip-in{grid-template-columns:repeat(4,1fr)}
+  .svc-row{grid-template-columns:60px 1fr 220px;align-items:center;padding:30px 0}
+  .svc-row p{grid-column:2}
+  .svc-row .d{grid-column:3;justify-self:end;margin-top:0}
+  .ba-frame{aspect-ratio:16/10}
+  .reviews{grid-template-columns:repeat(3,1fr);gap:0 40px;border-top:0}
+  .review{border-bottom:0;border-top:1px solid var(--line);padding-top:22px}
+  .booking-grid{grid-template-columns:1fr 1fr;gap:48px}
+  .map-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .foot-grid{grid-template-columns:1.5fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>Démo</b><span>Maison fictive · page de démonstration ClinickFlow · aucune réservation réelle</span></div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">Alba<small>Esthétique &amp; laser · Marrakech</small></a>
+    <nav class="nav-links">
+      <a href="#soins">Soins</a>
+      <a href="#resultat">Résultat</a>
+      <a href="#avis">Avis</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-sm" href="#reserver">Prendre rendez-vous</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <figure class="hero-fig">
+    <img src="../assets/alba-hero.jpg" alt="Cabine de soin de la maison Alba à Marrakech" width="959" height="1198">
+    <div class="hero-txt">
+      <div class="wrap">
+        <span class="eyebrow">Guéliz, Marrakech</span>
+        <h1>La peau d'abord.</h1>
+        <p>Laser, pigmentation, texture. Des protocoles médicaux, un rythme lent, et une seule obsession: que votre peau reste la vôtre.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#reserver">Réserver un diagnostic</a>
+          <a class="btn btn-out" href="#soins">Voir les soins</a>
+        </div>
+      </div>
+    </div>
+  </figure>
+  <div class="strip">
+    <div class="wrap strip-in">
+      <div><b>Diagnostic</b>40 min, offert avant tout soin</div>
+      <div><b>Laser</b>Plateforme médicale, 4 longueurs d'onde</div>
+      <div><b>Protocoles</b>Validés par un médecin esthétique</div>
+      <div><b>Discrétion</b>Cabines individuelles, sans attente</div>
+    </div>
+  </div>
+</section>
+
+<section id="soins">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Les soins</span>
+      <h2>Six protocoles, pas un catalogue.</h2>
+      <p>Chaque soin commence par un diagnostic de peau. On ne vend pas une séance, on construit une série.</p>
+    </div>
+    <div class="svc-list reveal">
+      <div class="svc-row"><span class="i">01</span><h3>Laser &amp; épilation définitive</h3><p>Alexandrite et diode, réglées selon le phototype. Visage, aisselles, maillot, jambes.</p><span class="d">Séance dès 900 DH</span></div>
+      <div class="svc-row"><span class="i">02</span><h3>Taches &amp; pigmentation</h3><p>Mélasma, taches solaires, cicatrices d'acné. Protocole progressif sur 3 à 5 séances.</p><span class="d">Série dès 3 200 DH</span></div>
+      <div class="svc-row"><span class="i">03</span><h3>HydraFacial</h3><p>Nettoyage profond, extraction, hydratation. Aucun temps d'arrêt, effet immédiat.</p><span class="d">Séance dès 750 DH</span></div>
+      <div class="svc-row"><span class="i">04</span><h3>Peelings médicaux</h3><p>Acide hyaluronique, mandélique, TCA. Pour le teint, la texture et les pores dilatés.</p><span class="d">Séance dès 800 DH</span></div>
+      <div class="svc-row"><span class="i">05</span><h3>Injections</h3><p>Acide hyaluronique, hydratation profonde, comblement des cernes. Sur avis médical.</p><span class="d">Sur devis</span></div>
+      <div class="svc-row"><span class="i">06</span><h3>Soins visage &amp; corps</h3><p>ProtocolesSignature: gommage, massage, masque. Une heure pour souffler.</p><span class="d">Dès 650 DH</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="resultat" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Avant / après</span>
+      <h2>Quatre séances, pas un filtre.</h2>
+      <p>Protocole pigmentation, phototype III, quatre séances espacées de trois semaines. Aucun maquillage, même lumière.</p>
+    </div>
+    <div class="ba reveal" data-ba>
+      <div class="ba-frame">
+        <img src="../assets/skin-before.jpg" alt="Peau avant protocole pigmentation" loading="lazy">
+        <img class="after" src="../assets/skin-after.jpg" alt="Peau après protocole pigmentation" loading="lazy">
+        <div class="ba-handle"></div>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+      </div>
+      <div class="ba-cap"><span>Avant</span><span>Après 4 séances</span></div>
+    </div>
+    <p class="ba-note">Images de démonstration. Les résultats dépendent du phototype, de la saison et de la régularité du protocole.</p>
+  </div>
+</section>
+
+<section id="avis" style="padding-top:0">
+  <div class="wrap">
+    <div class="quote reveal">
+      <span class="eyebrow">Avis</span>
+      <blockquote style="margin-top:18px">« Je suis venue pour deux taches et je suis repartie avec une peau que je ne reconnaissais plus. Ce qui m'a marquée, c'est qu'on m'a dit non à deux soins dont je n'avais pas besoin. »</blockquote>
+      <div class="who">Nadia B. · Marrakech</div>
+    </div>
+    <div class="reviews">
+      <article class="review reveal"><p>« Le diagnostic dure quarante minutes. On regarde la peau de près, on photographie, on explique. Rien à voir avec les cabines où on vous allonge en trois minutes. »</p><div class="who">Leïla M. · Casablanca</div></article>
+      <article class="review reveal"><p>« Épilation au laser sur six séances, phototype foncé. Ils ont commencé doucement pour tester, et ça a marché sans brûlure. »</p><div class="who">Hind A. · Marrakech</div></article>
+      <article class="review reveal"><p>« Je venais pour un soin, je suis restée pour l'endroit. Lumière, silence, et une équipe qui ne parle pas trop. »</p><div class="who">Sarah E. · Rabat</div></article>
+    </div>
+    <p class="ba-note">Avis fictifs, écrits pour la démonstration.</p>
+  </div>
+</section>
+
+<section id="reserver" style="padding-top:0">
+  <div class="wrap">
+    <div class="booking reveal">
+      <div class="booking-grid">
+        <div>
+          <span class="eyebrow">Rendez-vous</span>
+          <h2>Commençons par un diagnostic.</h2>
+          <p class="intro">Quarante minutes, offert, sans engagement. On regarde votre peau, on répond à vos questions, et vous repartez avec un plan clair.</p>
+          <div class="wa-line">
+            <p>Ou écrivez-nous directement.</p>
+            <a class="btn btn-wa" id="waTop" href="#">WhatsApp</a>
+            <p class="wa-note">Numéro de démonstration. Sur votre site, c'est votre numéro.</p>
+          </div>
+        </div>
+        <div>
+          <form id="bookForm" novalidate>
+            <div class="field"><label for="nom">Nom</label><input id="nom" name="Nom" required placeholder="Nadia B."></div>
+            <div class="row2">
+              <div class="field"><label for="tel">Téléphone</label><input id="tel" name="Telephone" inputmode="tel" required placeholder="06 00 00 00 00"></div>
+              <div class="field"><label for="service">Soin souhaité</label>
+                <select id="service" name="Soin"><option>Diagnostic de peau (offert)</option><option>Laser &amp; épilation</option><option>Taches &amp; pigmentation</option><option>HydraFacial</option><option>Peeling médical</option><option>Injections</option><option>Soin visage</option></select>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="date">Date</label><input id="date" name="Date" type="date" required></div>
+              <div class="field"><label for="heure">Heure</label><select id="heure" name="Heure"><option>10:00</option><option>11:30</option><option>14:00</option><option>15:30</option><option>17:00</option><option>18:30</option></select></div>
+            </div>
+            <div class="field"><label for="note">Votre peau, en une phrase</label><textarea id="note" name="Message" placeholder="Taches sur les pommettes, peau mixte, j'évite le soleil."></textarea></div>
+            <button class="btn" type="submit">Demander ce créneau</button>
+            <p style="font-size:.72rem;color:var(--muted)">Formulaire de démonstration: la demande n'est pas envoyée à une vraie maison.</p>
+            <div class="sent" id="sent">Demande enregistrée. <span id="sentTxt"></span><br><a id="waSent" href="#">Envoyer aussi sur WhatsApp</a></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap map-grid">
+    <div class="reveal">
+      <span class="eyebrow">La maison</span>
+      <h2 style="margin-top:12px">Rue de la Liberté, Guéliz</h2>
+      <p style="margin-top:14px;color:var(--muted)">Marrakech. À cinq minutes de la place du 16 Novembre, voiturier le soir.</p>
+      <ul class="hours">
+        <li><span>Lundi au samedi</span><b>10:00 – 19:00</b></li>
+        <li><span>Dimanche</span><b>Fermé</b></li>
+        <li><span>Sur rendez-vous</span><b>Uniquement</b></li>
+      </ul>
+      <p style="margin-top:16px;font-size:.78rem;color:var(--muted)">Adresse et horaires fictifs, pour la démonstration.</p>
+    </div>
+    <div class="map-frame reveal">
+      <iframe title="Carte de la maison Alba" src="https://maps.google.com/maps?q=Rue%20de%20la%20Liberte%2C%20Gueliz%2C%20Marrakech&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Questions</span><h2>Ce qu'on nous demande avant de venir.</h2></div>
+    <div class="faq reveal">
+      <details><summary>Le laser fonctionne-t-il sur les peaux mates ?</summary><p>Oui, avec une diode réglée pour votre phototype et des tests sur une petite zone avant la première séance. On refuse le laser sur peau fraîchement bronzée: le risque de tache est réel.</p></details>
+      <details><summary>Combien de séances pour les taches ?</summary><p>Trois à cinq séances espacées de trois semaines, plus une protection solaire stricte entre les séances. C'est la protection qui fait la moitié du résultat.</p></details>
+      <details><summary>Y a-t-il un temps d'arrêt après un soin ?</summary><p>Pour un HydraFacial, non. Pour un peeling ou un laser, une à deux journées de rougeur selon la puissance. On vous le dit avant, pas après.</p></details>
+      <details><summary>Les injections sont-elles faites par un médecin ?</summary><p>Oui. Tous les actes injectables sont réalisés par un médecin esthétique, sur avis et après diagnostic.</p></details>
+      <details><summary>Peut-on offrir un soin ?</summary><p>Oui, sous forme de bon cadeau valable un an, sur tous les soins sauf les actes médicaux injectables.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">Alba</div>
+        <p style="margin-top:12px">Esthétique &amp; laser<br>Rue de la Liberté, Guéliz, Marrakech</p>
+      </div>
+      <div>
+        <p style="color:var(--paper);letter-spacing:.16em;text-transform:uppercase;font-size:.68rem;margin-bottom:10px">Soins</p>
+        <p>Laser &amp; épilation<br>Pigmentation<br>HydraFacial<br>Injections</p>
+      </div>
+      <div>
+        <p style="color:var(--paper);letter-spacing:.16em;text-transform:uppercase;font-size:.68rem;margin-bottom:10px">Contact</p>
+        <p><a href="#reserver">Prendre rendez-vous</a><br><a href="tel:+212500000000">05 00 00 00 00</a><br><a href="#faq">Questions</a></p>
+      </div>
+    </div>
+    <p class="foot-note">Page de démonstration créée par <a href="../">ClinickFlow</a>. La maison Alba, son adresse, son équipe, ses avis et ses photos n'existent pas. Aucune demande envoyée ici n'atteint un vrai centre.</p>
+  </div>
+</footer>
+
+<div class="actionbar">
+  <a class="btn btn-out" href="#reserver">Réserver</a>
+  <a class="btn btn-wa" id="waBar" href="#">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var KEY="61b6e304-19a9-4d17-9ac2-bf11b82f773f";
+  var WA="212600000000";
+  var form=document.getElementById("bookForm");
+  var sent=document.getElementById("sent"), sentTxt=document.getElementById("sentTxt");
+  function val(id){var el=document.getElementById(id);return el&&el.value?el.value.trim():""}
+  function fmtDate(d){if(!d)return"";var p=d.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d}
+  function waText(){
+    var s=val("service")||"un soin", d=fmtDate(val("date")), h=val("heure"), n=val("nom");
+    var t="Bonjour Maison Alba, je souhaite réserver: "+s;
+    if(d)t+=" le "+d; if(h)t+=" à "+h; if(n)t+=". Nom: "+n; t+=".";
+    var note=val("note"); if(note)t+=" ("+note+")";
+    return t;
+  }
+  function waHref(){return "https://wa.me/"+WA+"?text="+encodeURIComponent(waText())}
+  function sync(){var u=waHref();["waTop","waBar","waSent"].forEach(function(id){var el=document.getElementById(id);if(el)el.href=u})}
+  ["service","date","heure","nom","note"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener("change",sync);el.addEventListener("input",sync)}});
+  sync();
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!val("nom")||!val("tel")){alert("Merci d'indiquer votre nom et votre téléphone.");return}
+    var btn=form.querySelector("button[type=submit]");var old=btn.textContent;btn.disabled=true;btn.textContent="Envoi...";
+    var fd=new FormData(form);fd.append("access_key",KEY);
+    fd.append("subject","Démo Alba: demande de rendez-vous");
+    fd.append("from_name","Démo Maison Alba");
+    fd.append("WhatsApp",waText());
+    fetch("https://api.web3forms.com/submit",{method:"POST",body:fd})
+      .then(function(r){return r.json()})
+      .then(function(){sentTxt.textContent="Voici le message qui partirait sur le WhatsApp de la maison.";sent.classList.add("on");sync()})
+      .catch(function(){sentTxt.textContent="L'envoi a échoué, mais le message WhatsApp fonctionne toujours.";sent.classList.add("on");sync()})
+      .finally(function(){btn.disabled=false;btn.textContent=old});
+  });
+  document.querySelectorAll("[data-ba]").forEach(function(ba){
+    var r=ba.querySelector(".ba-range"),a=ba.querySelector(".after"),h=ba.querySelector(".ba-handle");
+    function upd(){var v=r.value;a.style.clipPath="inset(0 0 0 "+v+"%)";h.style.left=v+"%"}
+    r.addEventListener("input",upd);upd();
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+  var d=document.getElementById("date");
+  if(d){var t=new Date();t.setDate(t.getDate()+1);d.min=t.toISOString().slice(0,10)}
+})();
+</script>
+</body>
+</html>
