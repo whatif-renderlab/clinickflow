@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Align Casa — Orthodontie invisible à Casablanca (démo ClinickFlow)</title>
+<meta name="description" content="Démo: cabinet d'orthodontie invisible fictif à Casablanca. Gouttières, simulation 3D, suivi. Page de démonstration ClinickFlow.">
+<meta name="theme-color" content="#0B1B4D">
+<link rel="icon" href="../assets/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1B4D; --blue:#2F5BFF; --ice:#F2F5FF; --white:#fff; --ink:#0A1230;
+  --muted:#5A6480; --line:rgba(11,27,77,.14); --lime:#D6FF57;
+  --font:'Space Grotesk',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ice);color:var(--ink);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:70px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,calc(100% - 36px));margin:0 auto}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;margin:0;line-height:1.0}
+h1{font-size:clamp(2.5rem,9.4vw,4.6rem)}
+h2{font-size:clamp(1.9rem,5.6vw,3rem)}
+h3{font-size:1.12rem;letter-spacing:-.02em}
+p{margin:0}
+.eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--blue)}
+.lead{font-size:clamp(1rem,2.5vw,1.1rem);color:var(--muted)}
+
+.demo-bar{position:sticky;top:0;z-index:60;background:#013737;color:#FCF8F0;font-size:.72rem;padding:8px 14px;display:flex;gap:8px;align-items:center;justify-content:center;text-align:center}
+.demo-bar b{font-weight:600;color:#33E39B;letter-spacing:.14em;text-transform:uppercase;font-size:.66rem}
+.demo-bar span{opacity:.85}
+
+header.site{position:sticky;top:32px;z-index:50;background:rgba(242,245,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.03em;font-size:1.18rem}
+.brand .mark{width:26px;height:26px;border-radius:8px;background:var(--navy);display:grid;place-items:center;color:var(--lime);font-size:.8rem;font-weight:700}
+.nav-links{display:none;gap:24px;font-size:.88rem;color:var(--muted);font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:12px;font-family:var(--font);font-weight:600;font-size:.95rem;border:0;cursor:pointer;transition:transform .15s ease,background .2s ease}
+.btn:active{transform:scale(.985)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#1E47E0}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-line{background:transparent;border:1px solid rgba(11,27,77,.24);color:var(--navy)}
+.btn-wa{background:#1FA855;color:#fff}
+.btn-sm{padding:11px 16px;font-size:.86rem}
+
+/* hero */
+.hero{padding:clamp(34px,6vw,62px) 0 clamp(30px,5vw,50px)}
+.hero-grid{display:grid;gap:clamp(24px,4vw,44px);align-items:center}
+.hero h1{margin-top:14px;max-width:13ch}
+.hero h1 span{color:var(--blue)}
+.hero .lead{margin-top:16px;max-width:42ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-img{border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:#DCE3F5}
+.hero-img img{width:100%;height:100%;object-fit:cover}
+.hero-facts{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.hero-facts div b{display:block;font-size:1.4rem;letter-spacing:-.03em}
+.hero-facts div span{font-size:.78rem;color:var(--muted)}
+
+/* ticker */
+.ticker{background:var(--navy);color:#fff;padding:14px 0;overflow:hidden;white-space:nowrap}
+.ticker-in{display:flex;gap:34px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;animation:slide 26s linear infinite}
+.ticker-in span{display:inline-flex;gap:34px}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ticker-in{animation:none}}
+
+section{padding:clamp(44px,8vw,86px) 0}
+.sec-head{max-width:640px}
+.sec-head h2{margin-top:12px}
+.sec-head p{margin-top:14px;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;gap:14px;margin-top:34px;counter-reset:st}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px;position:relative}
+.step .n{width:30px;height:30px;border-radius:9px;background:var(--ice);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.step h3{margin:14px 0 6px}
+.step p{color:var(--muted);font-size:.92rem}
+
+/* services */
+.svc{display:grid;gap:12px;margin-top:34px}
+.svc-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.svc-item h3{font-size:1.05rem}
+.svc-item p{color:var(--muted);font-size:.88rem;margin-top:6px}
+.svc-item .p{font-size:.8rem;font-weight:600;color:var(--blue);white-space:nowrap}
+
+/* before after */
+.ba{position:relative;margin-top:32px;border-radius:18px;overflow:hidden;background:#DCE3F5}
+.ba-frame{position:relative;aspect-ratio:4/5;overflow:hidden;touch-action:pan-y}
+.ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.ba-frame .after{clip-path:inset(0 0 0 50%)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;pointer-events:none}
+.ba-handle:after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(10,18,48,.22)}
+.ba-cap{display:flex;justify-content:space-between;padding:12px 16px;background:#fff;font-size:.78rem;color:var(--muted)}
+.ba-cap b{color:var(--ink)}
+.ba-note{margin-top:12px;font-size:.76rem;color:var(--muted)}
+
+/* reviews */
+.reviews{display:grid;gap:12px;margin-top:30px}
+.review{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.review .stars{color:var(--blue);font-size:.8rem;letter-spacing:.1em}
+.review p{margin-top:10px;font-size:.95rem}
+.review .who{margin-top:12px;font-size:.76rem;color:var(--muted)}
+
+/* booking */
+.booking{background:var(--navy);color:#fff;border-radius:22px;padding:clamp(26px,5vw,50px)}
+.booking-grid{display:grid;gap:32px}
+.booking h2{color:#fff;margin-top:10px}
+.booking .intro{color:rgba(255,255,255,.72);margin-top:14px}
+.booking .eyebrow{color:var(--lime)}
+form{display:grid;gap:12px;margin-top:22px}
+.field{display:grid;gap:6px}
+label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+input,select,textarea{font-family:var(--font);font-size:1rem;padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;width:100%}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.4)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--lime);outline-offset:1px}
+select option{color:#0A1230}
+.row2{display:grid;gap:12px}
+.sent{display:none;margin-top:16px;padding:18px;border-radius:12px;background:rgba(214,255,87,.12);border:1px solid rgba(214,255,87,.4);font-size:.9rem}
+.sent.on{display:block}
+.sent a{color:var(--lime);text-decoration:underline}
+.wa-box{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.wa-box p{font-size:.86rem;color:rgba(255,255,255,.65)}
+.wa-note{font-size:.72rem;color:rgba(255,255,255,.42);margin-top:10px}
+
+/* map */
+.map-grid{display:grid;gap:22px}
+.map-frame{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:#DCE3F5}
+.map-frame iframe{width:100%;height:100%;border:0}
+.hours{list-style:none;padding:0;margin:16px 0 0;font-size:.92rem}
+.hours li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.hours li b{color:var(--ink);font-weight:600}
+
+/* faq */
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;display:flex;justify-content:space-between;gap:16px;font-weight:500;font-size:1.02rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--blue);font-size:1.2rem}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 20px;color:var(--muted);font-size:.93rem;max-width:64ch}
+
+footer{background:var(--navy);color:rgba(255,255,255,.66);padding:44px 0 96px;font-size:.85rem}
+footer a:hover{color:#fff}
+.foot-grid{display:grid;gap:20px}
+.foot-note{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:.74rem;line-height:1.6;color:rgba(255,255,255,.5)}
+.foot-note a{color:#33E39B}
+
+.actionbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(242,245,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.actionbar .btn{flex:1}
+
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(min-width:700px){
+  body{padding-bottom:0}
+  .actionbar{display:none}
+  .nav-links{display:flex}
+  .hero-grid{grid-template-columns:1.05fr .95fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .svc{grid-template-columns:1fr 1fr}
+  .ba-frame{aspect-ratio:16/10}
+  .reviews{grid-template-columns:repeat(3,1fr)}
+  .booking-grid{grid-template-columns:1fr 1fr;gap:44px}
+  .map-grid{grid-template-columns:1fr 1fr;align-items:start}
+  .foot-grid{grid-template-columns:1.5fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>Démo</b><span>Cabinet fictif · page de démonstration ClinickFlow · aucune réservation réelle</span></div>
+
+<header class="site">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="mark">A</span> Align Casa</a>
+    <nav class="nav-links">
+      <a href="#traitements">Traitements</a>
+      <a href="#resultat">Résultats</a>
+      <a href="#avis">Avis</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-blue btn-sm" href="#reserver">Simulation gratuite</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Orthodontie invisible · Casablanca</span>
+      <h1>Droit. <span>Discret.</span> Sans métal.</h1>
+      <p class="lead">Gouttières transparentes sur mesure, fabriquées à partir d'une simulation de votre sourire. Vous voyez le résultat avant de commencer.</p>
+      <div class="hero-cta">
+        <a class="btn btn-blue" href="#reserver">Réserver ma simulation</a>
+        <a class="btn btn-line" href="#resultat">Voir un avant/après</a>
+      </div>
+      <div class="hero-facts">
+        <div><b>3 sem.</b><span>Première gouttière</span></div>
+        <div><b>6 à 14 mois</b><span>Traitement moyen</span></div>
+        <div><b>0 métal</b><span>Aucune bague visible</span></div>
+      </div>
+    </div>
+    <div class="hero-img"><img src="../assets/ortho-hero.jpg" alt="Gouttière transparente Align" width="959" height="1198"></div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-in">
+    <span>Simulation 3D offerte ✳ Gouttières livrées en 3 semaines ✳ Suivi toutes les 6 semaines ✳ Devis fixe ✳ Paiement en 4 fois ✳ Casablanca, Maârif</span>
+    <span>Simulation 3D offerte ✳ Gouttières livrées en 3 semaines ✳ Suivi toutes les 6 semaines ✳ Devis fixe ✳ Paiement en 4 fois ✳ Casablanca, Maârif</span>
+  </div>
+</div>
+
+<section id="traitements">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Comment ça marche</span>
+      <h2>Trois rendez-vous, et votre sourire est en route.</h2>
+      <p>Pas de moulage désagréable, pas d'attente de six mois. Un scan, une simulation, une série de gouttières.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="n">1</div><h3>Scan &amp; simulation</h3><p>Un scan de vos dents en 10 minutes. Vous voyez votre sourire final à l'écran, avant de payer quoi que ce soit.</p></div>
+      <div class="step reveal"><div class="n">2</div><h3>Vos gouttières</h3><p>La série est fabriquée sur mesure et arrive en trois semaines. Vous changez de gouttière tous les dix jours.</p></div>
+      <div class="step reveal"><div class="n">3</div><h3>Le suivi</h3><p>Un contrôle toutes les six semaines au cabinet, ou par photo sur WhatsApp si vous voyagez.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Traitements</span>
+      <h2>Ce qu'on traite, et à quel prix.</h2>
+      <p>Devis fixe après le scan. Il ne bouge pas en cours de traitement.</p>
+    </div>
+    <div class="svc reveal">
+      <div class="svc-item"><div><h3>Gouttières invisibles</h3><p>Alignement complet du sourire, gouttières changées à la maison.</p></div><span class="p">Dès 22 000 DH</span></div>
+      <div class="svc-item"><div><h3>Alignement léger</h3><p>Quelques dents à redresser, traitement court de 3 à 5 mois.</p></div><span class="p">Dès 12 000 DH</span></div>
+      <div class="svc-item"><div><h3>Bagues céramiques</h3><p>Quand l'invisible ne suffit pas, des attaches couleur dent.</p></div><span class="p">Dès 16 000 DH</span></div>
+      <div class="svc-item"><div><h3>Enfants &amp; ados</h3><p>Suivi de croissance et appareil adapté, dès 8 ans.</p></div><span class="p">Dès 14 000 DH</span></div>
+      <div class="svc-item"><div><h3>Contention</h3><p>Fil collé ou gouttière de nuit, pour garder le résultat.</p></div><span class="p">Inclus 2 ans</span></div>
+      <div class="svc-item"><div><h3>Blanchiment post-traitement</h3><p>Après l'alignement, éclaircissement à domicile encadré.</p></div><span class="p">Dès 1 800 DH</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="resultat" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Avant / après</span>
+      <h2>Le même sourire, aligné en 9 mois.</h2>
+      <p>Glissez pour comparer. C'est exactement ce que vous voyez à l'écran pendant la simulation.</p>
+    </div>
+    <div class="ba reveal" data-ba>
+      <div class="ba-frame">
+        <img src="../assets/smile-2-before.jpg" alt="Dents chevauchées avant alignement" loading="lazy">
+        <img class="after" src="../assets/smile-2-after.jpg" alt="Dents alignées après traitement" loading="lazy">
+        <div class="ba-handle"></div>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Comparer avant et après">
+      </div>
+      <div class="ba-cap"><span><b>Avant</b> · chevauchement des incisives</span><span><b>Après</b> · 9 mois de gouttières</span></div>
+    </div>
+    <p class="ba-note">Images de démonstration. La durée et le résultat varient selon chaque cas.</p>
+  </div>
+</section>
+
+<section id="avis" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Avis</span><h2>Ils ont arrêté de cacher leur sourire.</h2></div>
+    <div class="reviews">
+      <article class="review reveal"><div class="stars">★★★★★</div><p>« J'ai vu ma simulation avant de payer. C'était la première fois qu'un dentiste me montrait le résultat avant de commencer. »</p><div class="who">Mehdi T. · 28 ans, Casablanca</div></article>
+      <article class="review reveal"><div class="stars">★★★★★</div><p>« Personne au travail n'a remarqué. Je les portais 20 h par jour, je les retirais pour manger, c'est tout. »</p><div class="who">Sara L. · 24 ans, Rabat</div></article>
+      <article class="review reveal"><div class="stars">★★★★★</div><p>« Le suivi par photo sur WhatsApp m'a sauvé: je vis à Dubaï, je suis venu deux fois en un an. »</p><div class="who">Omar K. · 31 ans, Dubaï</div></article>
+    </div>
+    <p class="ba-note">Avis fictifs, écrits pour la démonstration.</p>
+  </div>
+</section>
+
+<section id="reserver" style="padding-top:0">
+  <div class="wrap">
+    <div class="booking reveal">
+      <div class="booking-grid">
+        <div>
+          <span class="eyebrow">Simulation gratuite</span>
+          <h2>Voyez votre sourire avant de décider.</h2>
+          <p class="intro">Scan de 10 minutes, simulation à l'écran, devis fixe. Vous repartez avec le plan, même si vous ne commencez pas tout de suite.</p>
+          <div class="wa-box">
+            <p>Une question avant de réserver ?</p>
+            <a class="btn btn-wa" id="waTop" href="#" style="margin-top:12px">Écrire sur WhatsApp</a>
+            <p class="wa-note">Numéro de démonstration. Sur votre site, c'est votre numéro.</p>
+          </div>
+        </div>
+        <div>
+          <form id="bookForm" novalidate>
+            <div class="field"><label for="nom">Nom</label><input id="nom" name="Nom" required placeholder="Mehdi Tazi"></div>
+            <div class="row2">
+              <div class="field"><label for="tel">Téléphone</label><input id="tel" name="Telephone" inputmode="tel" required placeholder="06 00 00 00 00"></div>
+              <div class="field"><label for="service">Motif</label>
+                <select id="service" name="Motif"><option>Simulation gratuite</option><option>Gouttières invisibles</option><option>Alignement léger</option><option>Bagues céramiques</option><option>Enfant / adolescent</option><option>Contention</option></select>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="date">Date</label><input id="date" name="Date" type="date" required></div>
+              <div class="field"><label for="heure">Heure</label><select id="heure" name="Heure"><option>09:30</option><option>11:00</option><option>13:30</option><option>15:00</option><option>16:30</option><option>18:00</option></select></div>
+            </div>
+            <div class="field"><label for="note">Ce qui vous gêne (optionnel)</label><textarea id="note" name="Message" placeholder="Dents du haut qui se chevauchent, je veux quelque chose d'invisible."></textarea></div>
+            <button class="btn btn-blue" type="submit">Réserver la simulation</button>
+            <p style="font-size:.72rem;color:rgba(255,255,255,.45)">Formulaire de démonstration: la demande n'est pas envoyée à un vrai cabinet.</p>
+            <div class="sent" id="sent">Demande enregistrée. <span id="sentTxt"></span><br><a id="waSent" href="#">Envoyer aussi sur WhatsApp</a></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap map-grid">
+    <div class="reveal">
+      <span class="eyebrow">Le cabinet</span>
+      <h2 style="margin-top:12px">Boulevard Anfa, Maârif</h2>
+      <p style="margin-top:12px;color:var(--muted)">Casablanca. À deux minutes du tram Anfa, parking dans l'immeuble.</p>
+      <ul class="hours">
+        <li><span>Lundi au vendredi</span><b>09:00 – 19:00</b></li>
+        <li><span>Samedi</span><b>09:00 – 15:00</b></li>
+        <li><span>Dimanche</span><b>Fermé</b></li>
+      </ul>
+      <p style="margin-top:16px;font-size:.78rem;color:var(--muted)">Adresse et horaires fictifs, pour la démonstration.</p>
+    </div>
+    <div class="map-frame reveal">
+      <iframe title="Carte du cabinet Align" src="https://maps.google.com/maps?q=Boulevard%20Anfa%2C%20Maarif%2C%20Casablanca&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="eyebrow">Questions</span><h2>Les vraies questions.</h2></div>
+    <div class="faq reveal">
+      <details><summary>Est-ce que ça se voit ?</summary><p>Non. Les gouttières sont transparentes et épousent les dents. La plupart des patients les portent au travail ou en cours sans que personne ne le remarque.</p></details>
+      <details><summary>Ça fait mal ?</summary><p>Une pression pendant deux ou trois jours à chaque changement de gouttière, c'est normal et ça passe. Une douleur qui dure est un signal: on vous reçoit.</p></details>
+      <details><summary>Combien de temps par jour ?</summary><p>20 à 22 heures, retirées pour manger et pour se brosser les dents. En dessous de 18 heures, le traitement s'allonge.</p></details>
+      <details><summary>Le prix est-il fixe ?</summary><p>Oui. Après le scan, vous recevez un devis écrit qui couvre tout le traitement, contention comprise. Paiement en quatre fois sans frais.</p></details>
+      <details><summary>Et si mes dents bougent après ?</summary><p>La contention est incluse pendant deux ans: gouttière de nuit ou fil collé, selon votre cas. Après, un contrôle par an suffit.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="color:#fff"><span class="mark">A</span> Align Casa</div>
+        <p style="margin-top:12px">Orthodontie invisible<br>Boulevard Anfa, Maârif, Casablanca</p>
+      </div>
+      <div>
+        <p style="color:#fff;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px">Traitements</p>
+        <p>Gouttières<br>Alignement léger<br>Bagues céramiques<br>Contention</p>
+      </div>
+      <div>
+        <p style="color:#fff;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px">Contact</p>
+        <p><a href="#reserver">Simulation gratuite</a><br><a href="tel:+212500000000">05 00 00 00 00</a><br><a href="#faq">Questions</a></p>
+      </div>
+    </div>
+    <p class="foot-note">Page de démonstration créée par <a href="../">ClinickFlow</a>. Le cabinet Align, son adresse, son équipe, ses avis et ses photos n'existent pas. Aucune demande envoyée ici n'atteint un vrai cabinet.</p>
+  </div>
+</footer>
+
+<div class="actionbar">
+  <a class="btn btn-line" href="#reserver">Réserver</a>
+  <a class="btn btn-wa" id="waBar" href="#">WhatsApp</a>
+</div>
+
+<script>
+(function(){
+  var KEY="61b6e304-19a9-4d17-9ac2-bf11b82f773f";
+  var WA="212600000000";
+  var form=document.getElementById("bookForm");
+  var sent=document.getElementById("sent"), sentTxt=document.getElementById("sentTxt");
+  function val(id){var el=document.getElementById(id);return el&&el.value?el.value.trim():""}
+  function fmtDate(d){if(!d)return"";var p=d.split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d}
+  function waText(){
+    var s=val("service")||"une simulation", d=fmtDate(val("date")), h=val("heure"), n=val("nom");
+    var t="Bonjour Align Casa, je souhaite réserver: "+s;
+    if(d)t+=" le "+d; if(h)t+=" à "+h; if(n)t+=". Nom: "+n; t+=".";
+    var note=val("note"); if(note)t+=" ("+note+")";
+    return t;
+  }
+  function waHref(){return "https://wa.me/"+WA+"?text="+encodeURIComponent(waText())}
+  function sync(){var u=waHref();["waTop","waBar","waSent"].forEach(function(id){var el=document.getElementById(id);if(el)el.href=u})}
+  ["service","date","heure","nom","note"].forEach(function(id){var el=document.getElementById(id);if(el){el.addEventListener("change",sync);el.addEventListener("input",sync)}});
+  sync();
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!val("nom")||!val("tel")){alert("Merci d'indiquer votre nom et votre téléphone.");return}
+    var btn=form.querySelector("button[type=submit]");var old=btn.textContent;btn.disabled=true;btn.textContent="Envoi...";
+    var fd=new FormData(form);fd.append("access_key",KEY);
+    fd.append("subject","Démo Align: demande de rendez-vous");
+    fd.append("from_name","Démo Align Casa");
+    fd.append("WhatsApp",waText());
+    fetch("https://api.web3forms.com/submit",{method:"POST",body:fd})
+      .then(function(r){return r.json()})
+      .then(function(){sentTxt.textContent="Voici le message qui partirait sur le WhatsApp du cabinet.";sent.classList.add("on");sync()})
+      .catch(function(){sentTxt.textContent="L'envoi a échoué, mais le message WhatsApp fonctionne toujours.";sent.classList.add("on");sync()})
+      .finally(function(){btn.disabled=false;btn.textContent=old});
+  });
+  document.querySelectorAll("[data-ba]").forEach(function(ba){
+    var r=ba.querySelector(".ba-range"),a=ba.querySelector(".after"),h=ba.querySelector(".ba-handle");
+    function upd(){var v=r.value;a.style.clipPath="inset(0 0 0 "+v+"%)";h.style.left=v+"%"}
+    r.addEventListener("input",upd);upd();
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+  var d=document.getElementById("date");
+  if(d){var t=new Date();t.setDate(t.getDate()+1);d.min=t.toISOString().slice(0,10)}
+})();
+</script>
+</body>
+</html>
