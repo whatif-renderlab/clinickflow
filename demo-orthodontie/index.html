@@ -31,9 +31,9 @@ p{margin:0}
 .eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--blue)}
 .lead{font-size:clamp(1rem,2.5vw,1.1rem);color:var(--muted)}
 
-.demo-bar{position:sticky;top:0;z-index:60;background:#013737;color:#FCF8F0;font-size:.72rem;padding:8px 14px;display:flex;gap:8px;align-items:center;justify-content:center;text-align:center}
+.demo-bar{position:sticky;top:0;z-index:60;background:#013737;color:#FCF8F0;font-size:.68rem;letter-spacing:.01em;padding:7px 10px;display:flex;gap:6px;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;height:32px}
 .demo-bar b{font-weight:600;color:#33E39B;letter-spacing:.14em;text-transform:uppercase;font-size:.66rem}
-.demo-bar span{opacity:.85}
+.demo-bar span{opacity:.85;overflow:hidden;text-overflow:ellipsis}
 
 header.site{position:sticky;top:32px;z-index:50;background:rgba(242,245,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
@@ -176,7 +176,7 @@ footer a:hover{color:#fff}
 </head>
 <body>
 
-<div class="demo-bar"><b>Démo</b><span>Cabinet fictif · page de démonstration ClinickFlow · aucune réservation réelle</span></div>
+<div class="demo-bar"><b>Démo</b><span>Cabinet fictif · démo ClinickFlow · aucune réservation réelle</span></div>
 
 <header class="site">
   <div class="wrap nav-in">
